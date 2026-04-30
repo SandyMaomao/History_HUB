@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Studentform#3 Final</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="page-wrap">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <span class="masthead-globe">🌍</span>
+    <h1>Global <span>Problem Solving</span><br>Through History</h1>
+    <p>Submit your research on a current global issue, connect it to history, and make your case.</p>
+    <div class="progress-dots">
+      <div class="dot active"></div>
+      <div class="dot active"></div>
+      <div class="dot active"></div>
+      <div class="dot active"></div>
+      <div class="dot active"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       FORM VIEW
+       ══════════════════════════════════ -->
+  <div id="form-view">
+
+    <!-- STUDENT INFORMATION -->
+    <div class="form-section student-info">
+      <div class="section-heading">
+        <span class="section-heading-icon">🎓</span>
+        Student Information
+      </div>
+
+      <div class="form-group">
+        <label for="student-name">Your Name <span class="req">*</span></label>
+        <input type="text" id="student-name" placeholder="First and last name" />
+      </div>
+
+      <!-- SCHOOL — dropdown + "other" reveal -->
+      <div class="form-group">
+        <label for="school-select">School Name <span class="req">*</span></label>
+        <div class="hint">Choose your school, or select "My school isn't listed" to enter it manually.</div>
+
+        <div class="school-row">
+          <div class="select-wrap flex-1">
+            <select id="school-select" class="school-select">
+              <option value="">— Choose your school —</option>
+              <option>Wayzata High School</option>
+              <option>Minnetonka Senior High School</option>
+              <option>Eden Prairie High School</option>
+              <option>Edina High School</option>
+              <option>Maple Grove Senior High School</option>
+              <option>Hopkins High School</option>
+              <option>Shakopee High School</option>
+              <option>Chanhassen High School</option>
+              <option>Orono High School</option>
+              <option>Osseo Senior High School</option>
+              <option>Robbinsdale Cooper High School</option>
+              <option>Robbinsdale Armstrong High School</option>
+              <option>Spring Lake Park High School</option>
+              <option value="__other__">My school isn't listed…</option>
+            </select>
+          </div>
+          <button class="check-btn" id="check-btn" type="button">Check Availability</button>
+        </div>
+
+        <!-- Hidden input kept for Supabase JS compatibility — do not rename -->
+        <div class="other-school-wrap" id="other-school-wrap">
+          <div class="hint other-hint">✏️ Type your school name below:</div>
+          <input type="text" id="school-name" placeholder="Enter your school name" />
+        </div>
+
+        <div class="avail-badge" id="avail-badge"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="student-email">Your Email Address <span class="req">*</span></label>
+        <div class="hint">A copy of your submission will be sent here.</div>
+        <input type="email" id="student-email" placeholder="student@school.edu" />
+      </div>
+
+      <div class="form-group">
+        <label for="teacher-select">Your Teacher <span class="req">*</span></label>
+        <div class="hint">Select the teacher you are submitting this work to.</div>
+        <div class="select-wrap">
+          <select id="teacher-select">
+            <option value="">— Loading teachers… —</option>
+          </select>
+        </div>
+      </div>
+
+    </div><!-- /student-info -->
+
+
+    <!-- CURRENT ISSUE ANALYSIS -->
+    <div class="form-section">
+      <div class="section-heading">
+        <span class="section-heading-icon">📰</span>
+        Current Issue Analysis
+      </div>
+
+      <!-- TOPIC CATEGORY dropdown -->
+      <div class="form-group">
+        <label for="topic-category">Topic Category <span class="req">*</span></label>
+        <div class="hint">Choose the global category that best fits your issue.</div>
+        <div class="select-wrap">
+          <select id="topic-category">
+            <option value="">— Choose a category —</option>
+            <option value="Geography &amp; Borders">Geography &amp; Borders</option>
+            <option value="Human Rights">Human Rights</option>
+            <option value="Climate &amp; Environment">Climate &amp; Environment</option>
+            <option value="Global Economics">Global Economics</option>
+            <option value="Governance &amp; Democracy">Governance &amp; Democracy</option>
+            <option value="Conflict &amp; Peacebuilding">Conflict &amp; Peacebuilding</option>
+            <option value="Cultural Exchange">Cultural Exchange</option>
+            <option value="Global Health">Global Health</option>
+            <option value="Education &amp; Access">Education &amp; Access</option>
+            <option value="Technology &amp; Society">Technology &amp; Society</option>
+            <option value="Migration &amp; Refugees">Migration &amp; Refugees</option>
+            <option value="Food &amp; Water Security">Food &amp; Water Security</option>
+          </select>
+        </div>
+
+        <!-- "Others working on this" live panel — shown after category is picked -->
+        <div class="peers-panel" id="peers-panel" aria-live="polite">
+          <div class="peers-inner" id="peers-inner"></div>
+        </div>
+      </div>
+
+      <!-- MAIN GLOBAL ISSUE — sits directly below category -->
+      <div class="form-group">
+        <label for="main-issue">Main Global Issue <span class="req">*</span></label>
+        <div class="hint">Describe the specific issue you are researching within your category.</div>
+        <input type="text" id="main-issue" placeholder="e.g. Access to clean water in Sub-Saharan Africa" />
+      </div>
+
+      <div class="form-group">
+        <label for="problem">Describe the Problem <span class="req">*</span></label>
+        <div class="hint">What is happening and who is affected? Use your own words.</div>
+        <textarea id="problem" rows="4" placeholder="Describe the current problem…"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="current-source-title">Source Title <span class="req">*</span></label>
+        <div class="hint">Name of the article, news report, or resource you used.</div>
+        <input type="text" id="current-source-title" placeholder="Article or source title" />
+      </div>
+
+      <div class="form-group">
+        <label for="current-source-link">Source Link <span class="req">*</span></label>
+        <input type="url" id="current-source-link" placeholder="https://…" />
+      </div>
+
+    </div><!-- /current issue -->
+
+
+    <!-- PROPOSED RESPONSE -->
+    <div class="form-section">
+      <div class="section-heading">
+        <span class="section-heading-icon">💡</span>
+        Proposed Response
+      </div>
+
+      <div class="form-group">
+        <label for="solution">Your Proposed Solution <span class="req">*</span></label>
+        <div class="hint">What should be done? Who should act and how?</div>
+        <textarea id="solution" rows="4" placeholder="Describe your proposed solution…"></textarea>
+      </div>
+
+    </div><!-- /proposed response -->
+
+
+    <!-- HISTORICAL CONNECTION -->
+    <div class="form-section">
+      <div class="section-heading">
+        <span class="section-heading-icon">📜</span>
+        Historical Connection
+      </div>
+
+      <div class="form-group">
+        <label for="history-connection">Historical Example <span class="req">*</span></label>
+        <div class="hint">What historical event, movement, or figure connects to this issue?</div>
+        <textarea id="history-connection" rows="4" placeholder="Describe the historical connection…"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="history-source-title">Historical Source Title <span class="req">*</span></label>
+        <input type="text" id="history-source-title" placeholder="Book, article, or source title" />
+      </div>
+
+      <div class="form-group">
+        <label for="history-source-link">Historical Source Link <span class="req">*</span></label>
+        <input type="url" id="history-source-link" placeholder="https://…" />
+      </div>
+
+    </div><!-- /historical connection -->
+
+
+    <!-- FINAL ARGUMENT -->
+    <div class="form-section">
+      <div class="section-heading">
+        <span class="section-heading-icon">✍️</span>
+        Final Historical Argument
+      </div>
+
+      <div class="form-group">
+        <label for="final-argument">Your Argument <span class="req">*</span></label>
+        <div class="hint">
+          In 2–4 sentences: what does history teach us about this issue,
+          and why does your solution make sense given that history?
+        </div>
+        <textarea id="final-argument" rows="5" placeholder="Write your final argument…"></textarea>
+      </div>
+
+    </div><!-- /final argument -->
+
+
+    <!-- SUBMIT ROW -->
+    <div class="button-row">
+      <div class="error-msg" id="form-error"></div>
+      <button class="btn-primary" id="generate-btn" type="button">
+        ✦ Review &amp; Submit
+      </button>
+    </div>
+
+  </div><!-- /form-view -->
+
+
+  <!-- ══════════════════════════════════
+       SUBMITTED VIEW
+       ══════════════════════════════════ -->
+  <div id="submitted-view" style="display:none;">
+
+    <div class="submitted-banner">
+      <span class="submitted-icon">🎉</span>
+      <h2>Submission Received!</h2>
+      <p>
+        Submitted on <strong id="submission-timestamp">—</strong><br>
+        Reference: <strong id="submission-code">—</strong>
+      </p>
+    </div>
+
+    <div class="card" id="final-output-card">
+      <div class="card-stripe"></div>
+      <div id="final-output"></div>
+    </div>
+
+    <div class="button-row split">
+      <button class="btn-secondary" id="edit-btn" type="button">← Edit</button>
+      <button class="btn-primary"   id="download-btn" type="button">⬇ Download Copy</button>
+    </div>
+
+  </div><!-- /submitted-view -->
+
+</div><!-- /page-wrap -->
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

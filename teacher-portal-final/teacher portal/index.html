@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Teacher Portal Final</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- =====================================================
+     GLOBAL AWARENESS — TEACHER PORTAL
+     CodePen HTML Panel
+     ===================================================== -->
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════
+     MASTHEAD
+════════════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-eyebrow">Teacher Portal</div>
+  <h1>Global Awareness</h1>
+  <div class="masthead-rule"></div>
+  <div class="masthead-sub">Share resources · Sign in · Manage submissions</div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     VIEW: LANDING (article share + login side by side)
+════════════════════════════════════════════════ -->
+<div id="view-landing" class="view active">
+  <div class="page-grid">
+
+    <!-- LEFT: Share an Article -->
+    <div class="panel panel-left">
+      <div class="panel-label">For All Teachers</div>
+      <div class="panel-title">Share a History Link</div>
+      <p class="panel-desc">No login required. Choose a category, paste a link, and submit — it goes straight to the shared resource pool.</p>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="" disabled selected>Select a category...</option>
+          <option>Geography &amp; Borders</option>
+          <option>Human Rights</option>
+          <option>Climate &amp; Environment</option>
+          <option>Global Economics</option>
+          <option>Governance &amp; Democracy</option>
+          <option>Cultural Exchange</option>
+          <option>Global Health</option>
+          <option>Education &amp; Access</option>
+          <option>Technology &amp; Society</option>
+          <option>Migration &amp; Refugees</option>
+          <option>Food &amp; Water Security</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="title">Article / Resource Title</label>
+        <input type="text" id="title" placeholder="e.g. The Fall of Rome — Khan Academy"/>
+      </div>
+
+      <div class="field">
+        <label for="url">URL</label>
+        <input type="url" id="url" placeholder="https://"/>
+      </div>
+
+      <div class="field">
+        <label for="submitted_by">Your Name</label>
+        <input type="text" id="submitted_by" placeholder="e.g. Ms. Rivera"/>
+      </div>
+
+      <button class="btn btn-primary" id="submitBtn" onclick="submitResource()">
+        <span id="btnText">Submit Resource</span>
+      </button>
+
+      <div id="message" class="message"></div>
+    </div>
+
+    <div class="panel-divider-mobile"></div>
+
+    <!-- RIGHT: Teacher Sign In -->
+    <div class="panel panel-right">
+      <div class="panel-label">Teacher Access</div>
+      <div class="panel-title">Sign In</div>
+      <p class="panel-desc">Log in to view student submissions, export data, and manage your digest settings.</p>
+
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" placeholder="your username" autocomplete="username"/>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+
+      <div id="login-error" class="error-inline"></div>
+
+      <button class="btn btn-primary" id="login-btn" style="margin-top:0.6rem">Sign In</button>
+
+      <div class="section-rule" style="margin-top:1.4rem">
+        <span>New here?</span>
+      </div>
+
+      <button class="btn btn-secondary" id="go-register-btn">Create an Account</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     VIEW: REGISTER
+════════════════════════════════════════════════ -->
+<div id="view-register" class="view">
+  <div class="panel" style="max-width:460px;margin:2rem auto;">
+    <div class="panel-label">New Teacher</div>
+    <div class="panel-title">Create Your Account</div>
+    <p class="panel-desc">Set up your teacher account to access student submissions and portal features.</p>
+
+    <div class="field">
+      <label for="reg-display-name">Display Name</label>
+      <input type="text" id="reg-display-name" placeholder="e.g. Ms. Rivera"/>
+    </div>
+    <div class="field">
+      <label for="reg-username">Username</label>
+      <input type="text" id="reg-username" placeholder="no spaces, lowercase"/>
+    </div>
+    <div class="field">
+      <label for="reg-password">Password</label>
+      <input type="password" id="reg-password" placeholder="at least 4 characters"/>
+    </div>
+    <div class="field">
+      <label for="reg-email">Email <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional, for digest)</span></label>
+      <input type="email" id="reg-email" placeholder="you@school.edu"/>
+    </div>
+
+    <div id="register-error" class="error-inline"></div>
+    <button class="btn btn-primary" id="register-btn" style="margin-top:0.6rem">Create Account</button>
+
+    <div class="switch-link">
+      Already have an account? <a href="#" id="go-login">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     VIEW: DASHBOARD
+════════════════════════════════════════════════ -->
+<div id="view-dashboard" class="view">
+  <div class="dash-header">
+    <div class="dash-welcome">Welcome back, <span id="dash-display-name"></span></div>
+    <div class="dash-actions">
+      <button class="btn btn-outline btn-sm" id="export-btn">Export CSV</button>
+      <button class="btn btn-primary btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number" id="stat-total">—</div>
+      <div class="stat-label">Total Submissions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="stat-recent">—</div>
+      <div class="stat-label">Last 7 Days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="stat-issues">—</div>
+      <div class="stat-label">Unique Issues</div>
+    </div>
+  </div>
+
+  <div class="table-controls">
+    <input type="text" id="search-input" placeholder="Search by name, issue, email…"/>
+  </div>
+
+  <div id="table-loading">Loading submissions…</div>
+
+  <table class="results-table" id="results-table" style="display:none">
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Main Issue</th>
+        <th>Date</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="results-body"></tbody>
+  </table>
+
+  <div id="no-results" class="empty-state" style="display:none">No submissions yet. Share your portal link with students to get started.</div>
+  <div id="no-search-results" class="empty-state" style="display:none">No submissions match your search.</div>
+
+  <div class="digest-row">
+    <span>📧 Weekly email digest:</span>
+    <strong id="digest-status">Off</strong>
+    <button id="digest-toggle-btn">Toggle</button>
+    <span class="digest-note">(requires email on account)</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MODAL
+════════════════════════════════════════════════ -->
+<div id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div id="modal-title">Submission Detail</div>
+      <button id="modal-close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
