@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Global research assistant Example #1. </title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="page-wrapper">
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-mark">GPH</div>
+      <div class="header-text">
+        <h1 class="site-title">Global Problems Hub</h1>
+        <p class="site-subtitle">AI Research Assistant</p>
+      </div>
+    </div>
+  </header>
+  
+  <div class="globe-wrap">
+        <canvas id="globeCanvas" width="64" height="64"></canvas>
+      </div>
+
+  <!-- ── Hero ───────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Powered by Open AI</span>
+      <h2 class="hero-heading">Ask a question.<br>Understand the world.</h2>
+      <p class="hero-body">
+        Our History-Bot is trained on your project. If you are stuck, choose your subject area. Give your ideas, thoughts, and plans. History-Bot will help! 
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Main Card ──────────────────────────────────── -->
+  <main class="main-content">
+    <div class="card ask-card">
+
+      <!-- Subject dropdown -->
+      <div class="field-group">
+        <label class="field-label" for="subjectSelect">
+          <span class="label-number">1</span> Choose a subject area
+        </label>
+        <div class="select-wrapper">
+          <select id="subjectSelect">
+            <option value="" disabled selected>— Select a subject —</option>
+            <option value="Geography & Borders|territorial dispute">Geography &amp; Borders</option>
+            <option value="Human Rights|human rights international law">Human Rights</option>
+            <option value="Climate & Environment|climate change">Climate &amp; Environment</option>
+            <option value="Global Economics|global economy">Global Economics</option>
+            <option value="Governance & Democracy|democracy">Governance &amp; Democracy</option>
+            <option value="Conflict & Peacebuilding|war peace">Conflict &amp; Peacebuilding</option>
+            <option value="Cultural Exchange|diplomacy culture">Cultural Exchange</option>
+            <option value="Global Health|global health">Global Health</option>
+            <option value="Education & Access|education access">Education &amp; Access</option>
+            <option value="Technology & Society|technology AI digital society">Technology &amp; Society</option>
+            <option value="Migration & Refugees|refugees migration asylum">Migration &amp; Refugees</option>
+            <option value="Food & Water Security|food security water famine">Food &amp; Water Security</option>
+          </select>
+          <span class="select-arrow">&#9660;</span>
+        </div>
+      </div>
+
+      <!-- Question input -->
+      <div class="field-group">
+        <label class="field-label" for="questionInput">
+          <span class="label-number">2</span> Type your question
+        </label>
+        <textarea
+          id="questionInput"
+          placeholder="e.g. Why do countries fight over borders? What causes climate refugees?"
+          rows="3"
+        ></textarea>
+      
+      </div>
+
+      <!-- Submit -->
+      <button class="ask-btn" id="askBtn" onclick="askOpenAI()">
+        <span class="btn-label">Ask Open AI</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+    </div><!-- /ask-card -->
+
+    <!-- Error message -->
+    <div class="error-banner" id="errorBanner" role="alert" aria-live="polite"></div>
+
+    <!-- Answer card (hidden until response) -->
+    <div class="card answer-card" id="answerCard" aria-live="polite">
+      <div class="answer-meta" id="answerMeta"></div>
+      <div class="answer-body" id="answerBody"></div>
+    </div>
+
+    <!-- Loading skeleton -->
+    <div class="card loading-card" id="loadingCard">
+      <div class="loading-header">
+        <div class="spinner"></div>
+        <span class="loading-label">Open AI is researching your question…</span>
+      </div>
+      <div class="skeleton-lines">
+        <div class="skel skel-full"></div>
+        <div class="skel skel-full"></div>
+        <div class="skel skel-3q"></div>
+        <div class="skel skel-full"></div>
+        <div class="skel skel-half"></div>
+      </div>
+    </div>
+
+  </main><!-- /main-content -->
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+       -->
+
+    <p>
+Global Problems Hub &nbsp;·&nbsp; Answers are AI-generated — always verify with your teacher or a trusted source.</p>
+  </footer>
+
+</div><!-- /page-wrapper -->
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,511 @@
+/* =====================================================
+   GLOBAL AWARENESS — KNOWLEDGE HUB
+   CodePen CSS Panel
+   Paste this into the CSS box in CodePen.
+   ===================================================== */
+
+
+/* ── RESET & ROOT VARIABLES ───────────────────────────
+   CSS variables (custom properties) let us define colors
+   once at the top and reuse them everywhere below.
+   Syntax:  --variable-name: value;
+   Usage:   color: var(--ink);
+   If you want to change a color, update it here once
+   and it changes everywhere it's used automatically.
+   ──────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --parchment:      #f5edd6;
+  --parchment-deep: #d4c08a;
+  --ink:            #2c1a0e;
+  --ink-light:      #5a3a1a;
+  --ink-mid:        #7a5230;
+  --sepia:          #8b6234;
+  --sepia-light:    #b8945a;
+  --red-wax:        #8b1a1a;
+  --gold:           #c9952a;
+  --gold-light:     #e8b84b;
+  --vellum:         #faf3e0;
+  --shadow:         rgba(44, 26, 14, 0.18);
+}
+
+
+/* ── BODY / PAGE BACKGROUND ──────────────────────────── */
+
+body {
+  background-color: #1a1008;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(100,60,20,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(80,40,10,0.3)  0%, transparent 60%);
+  min-height: 100vh;
+  font-family: 'Crimson Text', Georgia, serif;
+  color: var(--ink);
+  padding: 2rem 1rem 4rem;
+}
+
+
+/* ── GLOBE WATERMARK ─────────────────────────────────────
+   position: fixed  → stays in place even when you scroll.
+   translate(-50%, -50%) → centers it perfectly.
+   opacity: 0.04  → very faint, just visible as a texture.
+   pointer-events: none → clicks pass right through it.
+   ──────────────────────────────────────────────────────── */
+
+.globe-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(80vh, 80vw);
+  height: min(80vh, 80vw);
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* ── PAGE WRAPPER ───────────────────────────────────────── */
+
+.page-wrap {
+  position: relative;
+  z-index: 1;           /* sits above the globe watermark */
+  max-width: 1200px;
+  margin: 0 auto;       /* centers the wrapper horizontally */
+}
+
+
+/* ── HEADER BANNER ──────────────────────────────────────── */
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2.5rem 2rem;
+  background: var(--parchment);
+  border: 2px solid var(--sepia);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 6px rgba(139,98,52,0.2),   /* soft outer glow ring  */
+    0 0 0 8px var(--sepia),           /* hard sepia border ring */
+    0 8px 32px rgba(0,0,0,0.5);       /* drop shadow below      */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative corner brackets using ::before and ::after pseudo-elements */
+.header::before,
+.header::after {
+  content: '';              /* pseudo-elements need content (even empty) to appear */
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--sepia-light);
+  opacity: 0.4;
+}
+.header::before { top: 8px;    left: 8px;    border-right: none;  border-bottom: none; }
+.header::after  { bottom: 8px; right: 8px;   border-left: none;   border-top: none;    }
+
+.compass-rose {
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem); /* clamp(min, preferred, max) — responsive font size */
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.header .subtitle {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-mid);
+  margin-top: 0.5rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem auto;
+  max-width: 400px;
+}
+.divider-line    { flex: 1; height: 1px; background: var(--sepia-light); opacity: 0.6; }
+.divider-diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); }
+
+.header .intro {
+  font-size: 1rem;
+  color: var(--ink-light);
+  max-width: 600px;
+  margin: 0.75rem auto 0;
+  line-height: 1.6;
+}
+
+
+/* ── SECTION LABEL ──────────────────────────────────────── */
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--parchment-deep);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+
+/* ── CARD GRID ───────────────────────────────────────────
+   CSS Grid with auto-fill columns.
+   minmax(340px, 1fr) means:
+     each column is at least 340px wide,
+     but expands equally to fill available space.
+   auto-fill creates as many columns as fit.
+   ──────────────────────────────────────────────────────── */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+
+/* ── INDIVIDUAL CARD ─────────────────────────────────────── */
+
+.card {
+  background: var(--vellum);
+  border: 1px solid var(--parchment-deep);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 4px rgba(139,98,52,0.12),
+    0 4px 20px var(--shadow);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  /* transition → smoothly animates the hover effect below */
+}
+
+.card:hover {
+  transform: translateY(-3px);   /* lifts the card up slightly */
+  box-shadow:
+    0 0 0 4px rgba(139,98,52,0.2),
+    0 8px 28px rgba(0,0,0,0.25);
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.card-icon  { font-size: 1.5rem; flex-shrink: 0; }
+
+.card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-body { padding: 1rem 1.1rem; }
+
+.tip-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.tip-text {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.93rem;
+  color: var(--ink-light);
+  line-height: 1.55;
+  border-left: 2px solid var(--parchment-deep);
+  padding-left: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* two equal columns */
+  gap: 0.5rem;
+}
+
+.btn {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.55rem 0.5rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+  line-height: 1.4;
+  border: none;               /* removes default browser button border */
+}
+
+.btn-news    { background: var(--red-wax); color: var(--parchment); }
+.btn-history { background: var(--sepia);   color: var(--parchment); }
+
+.btn-news:hover    { background: #a02020;         transform: translateY(-1px); }
+.btn-history:hover { background: var(--ink-mid);  transform: translateY(-1px); }
+.btn:active        { transform: translateY(0); }
+
+/* disabled state — JS sets button.disabled = true while loading */
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;  /* !important overrides the hover transform */
+}
+
+.btn-icon {
+  display: block;      /* puts the emoji on its own line above the text */
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+
+/* ── RESULT PANELS ───────────────────────────────────────────
+   Panels are hidden by default (display: none).
+   JavaScript adds the class "visible" to show them.
+   CSS then applies display: block via the .panel.visible rule.
+   ──────────────────────────────────────────────────────────── */
+
+.panel {
+  margin-top: 0.6rem;
+  border: 1px dashed var(--parchment-deep);
+  border-radius: 2px;
+  padding: 0.75rem;
+  background: rgba(212, 192, 138, 0.08);
+  display: none;          /* HIDDEN by default */
+  font-size: 0.87rem;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+.panel.visible {
+  display: block;         /* JS adds class="visible" → panel appears */
+}
+
+/* Loading message shown while API fetch is in progress */
+.panel-loading {
+  text-align: center;
+  font-style: italic;
+  color: var(--sepia-light);
+  padding: 0.5rem;
+}
+
+/* Error message shown if the API call fails */
+.panel-error {
+  color: var(--red-wax);
+  font-style: italic;
+  text-align: center;
+  padding: 0.4rem;
+}
+
+/* Small label at the top of a result panel */
+.panel-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  margin-bottom: 0.5rem;
+}
+
+/* Source credit line at the bottom of a result panel */
+.panel-source {
+  font-size: 0.74rem;
+  color: var(--sepia-light);
+  margin-top: 0.6rem;
+  text-align: right;
+  font-style: italic;
+}
+
+
+/* ── NEWS ARTICLE ITEMS ──────────────────────────────────── */
+
+.news-item {
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(212, 192, 138, 0.35);
+}
+
+/* Remove bottom border and margin from the very last news item */
+.news-item:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.news-headline a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--red-wax);
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+}
+.news-headline a:hover { text-decoration: underline; }
+
+.news-meta {
+  font-size: 0.76rem;
+  color: var(--sepia-light);
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+.news-desc {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  margin-top: 0.2rem;
+}
+
+
+/* ── WIKIPEDIA ITEMS ─────────────────────────────────────── */
+
+.wiki-extract {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+
+.wiki-read-more {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--sepia);
+  text-decoration: none;
+}
+.wiki-read-more:hover { color: var(--ink); text-decoration: underline; }
+
+
+/* ── FOOTER ORNAMENTS ────────────────────────────────────── */
+
+.scroll-ends {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin: 3rem 0 1rem;
+  opacity: 0.3;
+  color: var(--parchment-deep);
+  font-size: 2rem;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(212, 192, 138, 0.4);
+}
+
+
+/* ── RESPONSIVE: small screens ───────────────────────────── */
+
+@media (max-width: 480px) {
+  .categories-grid { grid-template-columns: 1fr; }  /* one column on mobile */
+  .btn-row         { grid-template-columns: 1fr; }  /* stack buttons vertically */
+}
+
+
+/* ── THIRD BUTTON (Resource Links) ──────────────────────────
+   Added to support the new three-button layout.
+   btn-row now needs three equal columns instead of two.       */
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.btn-links {
+  background: #2c5f2e;
+  color: var(--parchment);
+  box-shadow: 0 2px 6px rgba(44,95,46,0.3);
+}
+.btn-links:hover    { background: #1e4220; transform: translateY(-1px); }
+.btn-links:active   { transform: translateY(0); }
+.btn-links:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+/* ── RESOURCE LINK ITEMS ─────────────────────────────────── */
+
+.link-item {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(212,192,138,0.35);
+}
+
+.link-item:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.resource-link {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2c5f2e;
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+}
+.resource-link:hover { text-decoration: underline; color: #1e4220; }
+
+.hub-next-link {
+  text-align: center;
+  margin: 2.5rem 0;
+}
+
+.hub-next-btn {
+  display: inline-block;
+  padding: 1.25rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background-color: #A8EDE4;        /* lighter seafoam */
+  color: #1a1a2e;
+  text-decoration: none;
+  border-radius: 8px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 18px 4px rgba(147, 225, 216, 0.7),
+              0 0 40px 8px rgba(147, 225, 216, 0.3);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.hub-next-btn:hover {
+  background-color: #C5F5EF;        /* even lighter on hover */
+  box-shadow: 0 0 28px 8px rgba(147, 225, 216, 0.9),
+              0 0 60px 16px rgba(147, 225, 216, 0.4);
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>compass final</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Global Issues Compass</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- INTRO SCREEN -->
+  <div id="screen-intro" class="screen active">
+    <div class="parchment-card">
+      <div class="ornament top">✦ ✦ ✦</div>
+      <h1 class="title">Global Issues<br><span class="subtitle-script">What matters to you?</span></h1>
+      <p class="intro-text">
+      A scholar's guide to discovering which great problems of humanity call to you. After the quiz, you will be directed to a page to choose your results. 
+      </p>
+      <div class="divider"><span>⸻ ❧ ⸻</span></div>
+      <button class="btn-primary" id="btn-start">Begin Your Inquiry</button>
+      <div class="ornament bottom">✦ ✦ ✦</div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="screen">
+    <div class="parchment-card quiz-card">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="question-counter" id="question-counter">Question 1 of 10</p>
+      <div class="divider small"><span>⸻ ❧ ⸻</span></div>
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="nav-row">
+        <button class="btn-secondary" id="btn-prev" disabled>◂ Previous</button>
+        <button class="btn-primary"  id="btn-next" disabled>Next ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <p id="result-notice"></p>
+  <div id="screen-result" class="screen">
+    <div class="parchment-card result-card">
+      <div class="ornament top">✦ ✦ ✦</div>
+      <p class="result-label" id="result-label">The Compass Points To…</p>
+      <h2 class="result-topic" id="result-topic"></h2>
+      <div class="divider"><span>⸻ ❧ ⸻</span></div>
+      <p class="result-why-label">Why This Suits You</p>
+      <p class="result-desc" id="result-desc"></p>
+      <div class="result-angles-wrap">
+        <p class="result-angles-label">Possible Historical Angles: Keep notes! These ideas will help you as you navigate your research on the History Hub!</p>
+        <ul class="result-angles" id="result-angles"></ul>
+      </div>
+      <div class="divider small"><span>⸻ ❧ ⸻</span></div> 
+      <button class="btn-primary" id="btn-restart">Consult the Compass Again</button>
+      
+    
+<a id="hub-link" href="#" target="_blank" class="hub-link-btn">
+  Choose your Topic →
+</a>
+<!-- ============================================================ -->
+      <div class="ornament bottom">✦ ✦ ✦</div> 
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

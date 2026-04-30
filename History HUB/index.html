@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>history hubfinall</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- =====================================================
+     GLOBAL AWARENESS — KNOWLEDGE HUB
+     CodePen HTML Panel
+     Paste this into the HTML box in CodePen.
+     No <html>, <head>, or <body> tags needed in CodePen —
+     it wraps those around your code automatically.
+     ===================================================== -->
+
+<!-- Google Fonts — paste this at the very top of the HTML panel -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- Decorative globe SVG watermark (fixed background, pure code — no image file needed) -->
+<svg class="globe-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="gc"><circle cx="200" cy="200" r="180"/></clipPath></defs>
+  <circle cx="200" cy="200" r="180" fill="none" stroke="#f5edd6" stroke-width="2"/>
+  <ellipse cx="200" cy="200" rx="180" ry="50"  fill="none" stroke="#f5edd6" stroke-width="1" clip-path="url(#gc)"/>
+  <ellipse cx="200" cy="200" rx="180" ry="100" fill="none" stroke="#f5edd6" stroke-width="1" clip-path="url(#gc)"/>
+  <ellipse cx="200" cy="200" rx="180" ry="150" fill="none" stroke="#f5edd6" stroke-width="1" clip-path="url(#gc)"/>
+  <line x1="200" y1="20"  x2="200" y2="380" stroke="#f5edd6" stroke-width="1"/>
+  <line x1="20"  y1="200" x2="380" y2="200" stroke="#f5edd6" stroke-width="1"/>
+  <ellipse cx="200" cy="200" rx="70"  ry="180" fill="none" stroke="#f5edd6" stroke-width="1" clip-path="url(#gc)"/>
+  <ellipse cx="200" cy="200" rx="130" ry="180" fill="none" stroke="#f5edd6" stroke-width="1" clip-path="url(#gc)"/>
+  <text x="200" y="13"  text-anchor="middle" font-size="13" fill="#f5edd6" font-family="serif">N</text>
+  <text x="200" y="397" text-anchor="middle" font-size="13" fill="#f5edd6" font-family="serif">S</text>
+  <text x="7"   y="205" text-anchor="middle" font-size="13" fill="#f5edd6" font-family="serif">W</text>
+  <text x="393" y="205" text-anchor="middle" font-size="13" fill="#f5edd6" font-family="serif">E</text>
+</svg>
+
+<!-- Page wrapper — everything visible sits inside this div -->
+<div class="page-wrap">
+
+  <!-- HEADER BANNER -->
+  <header class="header">
+    <span class="compass-rose">✦</span>
+    <h1>History in Action<br>Source Hub</h1>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+    <p class="subtitle">Solving the worlds problems through history</p>
+    <p class="intro">Use the resources below to get started on your research. Open a Google Doc and start taking some notes, and keeping links to sources.</p>
+  </header>
+
+  <p class="section-label">— Research mainly within on your chosen topic category, but it might be worth it to check out related sources too! —</p>
+
+  <!--
+    CARD GRID — this div starts empty.
+    The JavaScript will generate all 12 cards and inject them here.
+    id="grid" is how the JS finds this element: document.getElementById('grid')
+  -->
+  <div class="categories-grid" id="grid"></div>
+
+  <!-- Decorative footer ornaments -->
+  <div class="scroll-ends">
+    <span>⚜</span><span>✦</span><span>⚜</span>
+  </div>
+  
+  <!-- ============================================================ -->
+<!-- 🔗 LINK TO NEXT PAGE — UPDATE href WHEN URL IS READY        -->
+<!-- ============================================================ -->
+<div class="hub-next-link">
+  <a href="https://codepen.io/Chandra-Schwab/full/ZYpPJJG" class="hub-next-btn">Check with your Global Research Assistant →</a>
+</div>
+<!-- ============================================================ -->
+
+  <footer class="footer">
+    Compiled for the curious mind &nbsp;·&nbsp; Anno Domini MMXXVI
+  </footer>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
